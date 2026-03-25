@@ -1,0 +1,886 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
+
+:root {
+    --bg-color: #f0f0f5;
+    --text-color: #1a1a2e;
+    --primary-color: #034863;
+    --header-bg: rgba(240, 240, 245, 0.9);
+    --neon-color: rgba(3, 72, 99, 0.5);
+    --btn-bg: #034863;
+    --btn-text: #ffffff;
+    --btn-hover: #0582ca;
+    
+    --theme-toggle-bg: #87ceeb; /* Cielo claro */
+    --cat-color: #ffb703; /* Gato naranja */
+    --cat-ear: #fb8500;
+    
+    --modal-bg: #ffffff;
+    --modal-text: #1a1a2e;
+    --paper-bg: #fdfdfd;
+}
+
+body.dark-mode {
+    --bg-color: #0d0d12;
+    --text-color: #e0e0e0;
+    --primary-color: #00f0ff;
+    --header-bg: rgba(13, 13, 18, 0.9);
+    --neon-color: #00f0ff;
+    --btn-bg: transparent;
+    --btn-text: #00f0ff;
+    --btn-hover: #00f0ff;
+    
+    --theme-toggle-bg: #1c1c38; /* Cielo nocturno */
+    --cat-color: #6c7a89; /* Gato gris */
+    --cat-ear: #34495e;
+
+    --modal-bg: #1a1a2e;
+    --modal-text: #e0e0e0;
+    --paper-bg: #2a2a4e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.5s ease, color 0.5s ease;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* Efecto Neon Decorativo */
+.neon-circle {
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    background: var(--neon-color);
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: -1;
+    top: 20%;
+    left: 10%;
+    animation: float 6s infinite alternate ease-in-out;
+}
+
+.neon-circle.secondary {
+    background: rgb(176, 92, 255);
+    top: 60%;
+    left: 70%;
+    animation-delay: -3s;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px) scale(1); opacity: 0.5; }
+    100% { transform: translateY(30px) scale(1.1); opacity: 0.8; }
+}
+
+/* ENCABEZADO FIJO */
+.encabezado {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background-color: var(--header-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 1000;
+    /* Efecto Neon Abajo */
+    border-bottom: 2px solid var(--neon-color);
+    box-shadow: 0 0 15px var(--neon-color);
+    transition: all 0.5s;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.nombre {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--primary-color);
+    text-shadow: 0 0 10px var(--neon-color);
+    letter-spacing: 1px;
+    transition: all 0.5s;
+    white-space: nowrap;
+}
+
+/* TEMA TOGGLE (Gato Despierto / Dormido) */
+.theme-switch {
+    display: inline-block;
+    position: relative;
+    width: 65px;
+    height: 36px;
+    cursor: pointer;
+    margin-right: auto;
+    margin-left: 30px;
+    flex-shrink: 0;
+}
+
+.theme-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.theme-slider {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: var(--theme-toggle-bg);
+    border-radius: 34px;
+    transition: 0.5s;
+    box-shadow: inset 0 0 5px rgba(0,0,0,0.5);
+    overflow: hidden;
+}
+
+.cat-face {
+    position: absolute;
+    height: 28px;
+    width: 28px;
+    left: 4px;
+    bottom: 4px;
+    background-color: var(--cat-color);
+    border-radius: 50%;
+    transition: 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+
+.ear-small {
+    position: absolute;
+    top: -4px;
+    width: 0;
+    height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-bottom: 8px solid var(--cat-ear);
+    transition: 0.5s;
+}
+
+.ear-small.left { left: 0px; transform: rotate(-25deg); }
+.ear-small.right { right: 0px; transform: rotate(25deg); }
+
+.eyes {
+    width: 100%;
+    display: flex;
+    justify-content: space-evenly;
+    position: relative;
+    top: -2px;
+}
+
+.eyes.asleep {
+    display: none;
+    top: 2px;
+}
+
+.eye {
+    width: 4px;
+    height: 5px;
+    background: #000;
+    border-radius: 50%;
+}
+
+.eye-closed {
+    width: 6px;
+    height: 3px;
+    border-bottom: 2px solid #000;
+    border-radius: 50%;
+}
+
+.nose {
+    position: absolute;
+    top: 14px;
+    width: 4px;
+    height: 3px;
+    background: pink;
+    border-radius: 50%;
+}
+
+input:checked + .theme-slider .cat-face {
+    transform: translateX(29px);
+}
+
+input:checked + .theme-slider .eyes.awake {
+    display: none;
+}
+
+input:checked + .theme-slider .eyes.asleep {
+    display: flex;
+}
+
+/* BOTONES NEON */
+.navegacion {
+    display: flex;
+    gap: 15px;
+}
+
+.btn {
+    background-color: var(--btn-bg);
+    color: var(--btn-text);
+    padding: 10px 25px;
+    font-size: 14px;
+    font-weight: 600;
+    border: 2px solid var(--btn-text);
+    border-radius: 50px; /* More rounded buttons for a premium feel */
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn i {
+    font-size: 1.1em;
+    transition: transform 0.3s ease;
+}
+
+.btn:hover {
+    background-color: var(--btn-hover);
+    color: var(--bg-color);
+    box-shadow: 0 0 20px var(--btn-hover), inset 0 0 10px var(--btn-hover);
+    transform: translateY(-3px);
+}
+
+.btn:hover i {
+    transform: scale(1.2);
+}
+
+body.dark-mode .btn {
+    box-shadow: 0 0 8px var(--btn-text);
+}
+
+body.dark-mode .btn:hover {
+    background-color: var(--btn-hover);
+    color: #000;
+    box-shadow: 0 0 25px var(--btn-hover), 0 0 50px var(--btn-hover);
+}
+
+/* MENU HAMBURGUESA (Gato a X) */
+.menu-checkbox-hidden {
+    display: none;
+}
+
+.toggle-menu {
+    display: none; /* Oculto en escritorio */
+    position: relative;
+    width: 45px;
+    height: 45px;
+    cursor: pointer;
+    margin-left: 20px;
+    background: rgba(176, 92, 255, 0.1);
+    border-radius: 50%;
+    padding: 10px;
+    transition: background 0.3s;
+}
+
+.toggle-menu:hover {
+    background: rgba(176, 92, 255, 0.2);
+}
+
+.cat-menu-icon {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition-duration: 0.5s;
+    position: relative;
+}
+
+/* Orejas del menú gato */
+.ear {
+    position: absolute;
+    top: -2px;
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-bottom: 9px solid rgb(176, 92, 255);
+    transition: 0.3s;
+    z-index: -1;
+}
+.ear.left { left: 4px; transform: rotate(-15deg); }
+.ear.right { right: 4px; transform: rotate(15deg); }
+
+/* Ojos del menú gato */
+.menu-eye {
+    position: absolute;
+    top: 10px;
+    width: 3px;
+    height: 3px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 3px #fff;
+    transition: 0.3s;
+    z-index: 10;
+}
+.menu-eye.left { left: 9px; }
+.menu-eye.right { right: 9px; }
+
+/* Barras del Hamburguesa */
+.bars {
+    width: 100%;
+    height: 3px;
+    background-color: rgb(176, 92, 255);
+    border-radius: 4px;
+    transition-duration: 0.5s;
+    box-shadow: 0 0 8px rgb(176, 92, 255);
+}
+
+#mbar1, #mbar3 {
+    width: 80%;
+}
+
+/* Animación a X */
+#menu-checkbox:checked + .toggle-menu .cat-menu-icon {
+    transform: rotate(180deg);
+}
+
+#menu-checkbox:checked + .toggle-menu .ear,
+#menu-checkbox:checked + .toggle-menu .menu-eye {
+    opacity: 0;
+}
+
+#menu-checkbox:checked + .toggle-menu .bars {
+    position: absolute;
+}
+
+#menu-checkbox:checked + .toggle-menu #mbar2 {
+    transform: scaleX(0);
+}
+
+#menu-checkbox:checked + .toggle-menu #mbar1 {
+    width: 100%;
+    transform: rotate(45deg);
+}
+
+#menu-checkbox:checked + .toggle-menu #mbar3 {
+    width: 100%;
+    transform: rotate(-45deg);
+}
+
+
+/* AREA DE CONTENIDO */
+.contenido {
+    padding-top: 120px;
+    padding-bottom: 60px;
+    position: relative;
+    z-index: 1;
+}
+
+.contenido h1 {
+    font-size: clamp(2rem, 8vw, 4.5rem); /* Responsive font size */
+    text-shadow: 0 0 15px var(--neon-color);
+    transition: all 0.5s;
+}
+
+.contenido p {
+    opacity: 0.9;
+}
+
+/* RESPONSIVO MÓVIL */
+@media (max-width: 991px) { /* Changed from 768px for better laptop/tablet support */
+    .toggle-menu {
+        display: flex;
+    }
+    
+    .theme-switch {
+        margin-left: auto;
+    }
+    
+    .navegacion {
+        position: fixed;
+        top: 80px; /* Height of header */
+        left: 0;
+        width: 100%;
+        background-color: var(--header-bg);
+        flex-direction: column;
+        padding: 0;
+        gap: 0;
+        max-height: 0;
+        overflow: hidden;
+        transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-bottom: 0 solid var(--neon-color);
+    }
+    
+    #menu-checkbox:checked ~ .navegacion {
+        max-height: 400px;
+        padding: 30px 0;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        border-bottom: 3px solid var(--neon-color);
+    }
+    
+    .btn {
+        width: 85%;
+        margin: 10px auto;
+        padding: 15px;
+        font-size: 16px;
+    }
+    
+    .nombre {
+        font-size: 20px;
+    }
+}
+
+/* GALERIA DE IMAGENES */
+.gallery-container {
+    padding: 20px 0;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.gallery-item {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s;
+    cursor: pointer;
+    background: var(--header-bg);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.gallery-item:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 15px 45px var(--neon-color);
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+.gallery-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+    color: white;
+    font-weight: 600;
+    text-align: center;
+    transform: translateY(100%);
+    transition: transform 0.4s ease;
+}
+
+.gallery-item:hover .gallery-caption {
+    transform: translateY(0);
+}
+
+/* MODALES CUSTOM */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(8px);
+    display: none; /* JS handle toggle */
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.modal-overlay.active {
+    display: flex;
+    opacity: 1;
+}
+
+.custom-modal {
+    background: var(--modal-bg);
+    color: var(--modal-text);
+    width: 90%;
+    max-width: 600px;
+    border-radius: 30px;
+    padding: 30px;
+    box-shadow: 0 0 50px var(--neon-color);
+    position: relative;
+    transform: scale(0.7);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: none;
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+.custom-modal.active {
+    display: block;
+    transform: scale(1);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    border-bottom: 2px solid var(--neon-color);
+    padding-bottom: 15px;
+}
+
+.modal-header h2 {
+    font-size: 1.8rem;
+    margin: 0;
+    color: var(--primary-color);
+}
+
+.close-modal {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: var(--modal-text);
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.close-modal:hover {
+    color: #ff4757;
+}
+
+/* ESTILOS INTERNOS DE MODAL */
+.paper-card, .confession-card {
+    background: var(--paper-bg);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
+    min-height: 200px;
+    border: 1px dashed var(--neon-color);
+}
+
+.music-player {
+    background: rgba(176, 92, 255, 0.1);
+    padding: 20px;
+    border-radius: 20px;
+    border: 1px solid var(--neon-color);
+}
+
+.btn-music {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: none;
+    background: var(--primary-color);
+    color: #fff;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.btn-music:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 15px var(--primary-color);
+}
+
+.tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    background: rgba(0,0,0,0.1);
+    color: var(--modal-text);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.tab-btn.active {
+    background: var(--primary-color);
+    color: white;
+}
+
+.tab-pane {
+    display: none;
+    padding: 15px;
+    background: var(--paper-bg);
+    border-radius: 15px;
+    animation: fadeIn 0.4s ease;
+}
+
+.tab-pane.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 480px) {
+    .nombre {
+        font-size: 16px;
+    }
+    
+    .logo i {
+        font-size: 14px;
+    }
+    
+    .theme-switch {
+        width: 55px;
+        height: 30px;
+        margin-left: 15px;
+    }
+    
+    .cat-face {
+        width: 24px;
+        height: 24px;
+        left: 3px;
+        bottom: 3px;
+    }
+    
+    input:checked + .theme-slider .cat-face {
+        transform: translateX(25px);
+    }
+    
+    .custom-modal {
+        padding: 20px;
+    }
+     .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --- Cat Adventure Mini-Game --- */
+.game-modal {
+    max-width: 95vw;
+    width: 800px;
+    background: var(--bg-color);
+    border: 2px solid var(--primary-color);
+    box-shadow: 0 0 30px rgba(255, 105, 180, 0.3);
+}
+
+.game-container {
+    position: relative;
+    width: 100%;
+    height: 450px;
+    background: linear-gradient(to bottom, #87ceeb, #e0f6ff); /* Day Sky */
+    border-radius: 15px;
+    overflow: hidden;
+    margin-top: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: background 1s ease;
+}
+
+body.dark-mode .game-container {
+    background: linear-gradient(to bottom, #0f0c29, #302b63, #24243e); /* Night Sky */
+}
+
+#game-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* --- Virtual Controls --- */
+.game-controls {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 20px;
+    z-index: 50;
+    pointer-events: none;
+}
+
+.btn-ctrl {
+    pointer-events: auto;
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    color: #fff;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.btn-ctrl:active {
+    background: var(--primary-color);
+    transform: scale(0.9);
+    box-shadow: 0 0 15px var(--primary-color);
+}
+
+.btn-jump {
+    width: 70px;
+    height: 70px;
+    background: rgba(255, 105, 180, 0.3);
+}
+
+/* --- Message Overlay --- */
+.game-message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -100%);
+    background: rgba(0, 0, 0, 0.7);
+    color: var(--primary-color);
+    padding: 10px 25px;
+    border-radius: 30px;
+    font-weight: 800;
+    font-size: 1.2rem;
+    z-index: 80;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    border: 1px solid var(--primary-color);
+    box-shadow: 0 0 15px var(--primary-color);
+    white-space: nowrap;
+}
+
+.game-message.active {
+    opacity: 1;
+    transform: translate(-50%, -120%);
+}
+
+.game-hud {
+    position: absolute;
+    top: 15px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 20px;
+    z-index: 10;
+    pointer-events: none;
+    font-weight: 800;
+    color: #fff;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    font-size: 1.1rem;
+}
+
+.game-overlay-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    z-index: 100;
+    transition: opacity 0.5s ease;
+}
+
+.game-overlay-screen.active {
+    display: flex;
+}
+
+
+/* --- Lyrics Overlay --- */
+.lyrics-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 200;
+    border-radius: 20px;
+    padding: 20px;
+}
+
+.lyrics-overlay.active {
+    display: flex;
+    animation: fadeIn 0.5s ease;
+}
+
+.lyrics-container {
+    max-width: 80%;
+    max-height: 70%;
+    overflow-y: auto;
+    color: var(--primary-color);
+    text-shadow: 0 0 10px var(--neon-color);
+    font-size: 1.2rem;
+    line-height: 1.6;
+    text-align: center;
+    font-weight: 600;
+}
+
+.btn-close-lyrics {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 2rem;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.btn-close-lyrics:hover {
+    color: #ff4757;
+}
+.btn-neon {
+    background: transparent;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    font-weight: 800;
+    padding: 12px 30px;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.btn-neon:hover {
+    background: var(--primary-color);
+    color: #fff;
+    box-shadow: 0 0 20px var(--primary-color);
+    transform: translateY(-3px);
+}
+
+@media (max-width: 768px) {
+    .game-container {
+        height: 350px;
+    }
+}

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naori Mariceli</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styleIndex.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Encabezado Fijo y Responsivo -->
+    <header class="encabezado">
+        <div class="logo">
+            <span class="nombre"><i class="fa-solid fa-cat me-2"></i> Naori Mariceli</span>
+        </div>
+        
+        <!-- Toggle de Tema: Gato Despierto / Gato Dormido -->
+        <label class="theme-switch" title="Cambiar tema">
+            <input type="checkbox" id="theme-checkbox">
+            <div class="theme-slider">
+                <div class="cat-face">
+                    <div class="ear-small left"></div>
+                    <div class="ear-small right"></div>
+                    <!-- Gato Despierto -->
+                    <div class="eyes awake">
+                        <div class="eye"></div><div class="eye"></div>
+                    </div>
+                    <!-- Gato Dormido -->
+                    <div class="eyes asleep">
+                        <div class="eye-closed"></div><div class="eye-closed"></div>
+                    </div>
+                    <div class="nose"></div>
+                </div>
+            </div>
+        </label>
+
+        <!-- Menú Hamburguesa (Gato a X) -->
+        <input type="checkbox" id="menu-checkbox" class="menu-checkbox-hidden">
+        <label for="menu-checkbox" class="toggle-menu">
+            <div class="cat-menu-icon" id="cat-menu">
+                <div class="ear left"></div>
+                <div class="ear right"></div>
+                <div class="menu-eye left"></div>
+                <div class="menu-eye right"></div>
+                <div class="bars" id="mbar1"></div>
+                <div class="bars" id="mbar2"></div>
+                <div class="bars" id="mbar3"></div>
+            </div>
+        </label>
+
+        <!-- Navegación -->
+        <nav class="navegacion">
+            <button class="btn" id="btn-carta"><i class="fa-solid fa-envelope me-2"></i> Carta</button>
+            <button class="btn" id="btn-declaracion"><i class="fa-solid fa-heart me-2"></i> Declaración</button>
+            <button class="btn" id="btn-confesion"><i class="fa-solid fa-comment me-2"></i> Confesión</button>
+            <button class="btn btn-primary-neon" id="btn-juego"><i class="fa-solid fa-gamepad me-2"></i> Juego</button>
+        </nav>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="contenido container">
+        <div class="row align-items-center justify-content-center text-center">
+            <div class="col-12 col-md-10 mt-5">
+                <h1 class="display-3 fw-bold mb-4">Bienvenido Mi Amor <i class="fa-solid fa-star ms-2 text-warning"></i></h1>
+                <p class="lead">Espero que disfrutes de este espacio especial para nosotros.</p>
+            </div>
+        </div>
+
+        <!-- Galería de Imágenes -->
+        <div class="gallery-container mt-5">
+            <div class="gallery-grid">
+                <div class="gallery-item" title="Block Striker">
+                    <img src="img/block_striker.png" alt="Block Striker">
+                    <div class="gallery-caption">Block Striker</div>
+                </div>
+                <div class="gallery-item" title="Minecraft Aesthetic">
+                    <img src="img/minecraft.png" alt="Minecraft">
+                    <div class="gallery-caption">Minecraft</div>
+                </div>
+                <div class="gallery-item" title="One Punch Man">
+                    <img src="img/anime.png" alt="Anime / One Punch Man">
+                    <div class="gallery-caption">One Punch Man</div>
+                </div>
+                <div class="gallery-item" title="Romance Aesthetic">
+                    <img src="img/romance.png" alt="Romance">
+                    <div class="gallery-caption">Romance</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Decoraciones Neon -->
+        <div class="neon-circle"></div>
+        <div class="neon-circle secondary"></div>
+    </main>
+
+    <!-- Modales -->
+    <div id="modal-container" class="modal-overlay">
+        <!-- Carta Modal -->
+        <div id="modal-carta" class="custom-modal">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-envelope me-2"></i> Una Carta para Ti</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="paper-card">
+                    <!-- Contenido que el usuario agregará -->
+                    <p><em>No se exactamente en que momento empezastes a volverte importante para mi, sinceramente te amo y espero que sigamos juntos.</em></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Declaración Modal -->
+        <div id="modal-declaracion" class="custom-modal">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-heart me-2"></i> Mi Declaración</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="music-player mb-4">
+                    <h3><i class="fa-solid fa-music me-2"></i> Play Music</h3>
+                    <div class="music-controls">
+                        <button class="btn-music" id="music-play"><i class="fa-solid fa-play"></i></button>
+                        <select id="song-select" class="form-select mt-2">
+                            <option value="">Selecciona una canción...</option>
+                            <option value="musica/Anduve - Cheo Gallego, Sebas R.mp4">Anduve - Cheo Gallego</option>
+                            <option value="musica/Cheo Gallego - Timidez.mp4">Timidez - Cheo Gallego</option>
+                            <option value="musica/Xtreme - Te Extraño (Bachata).mp4">Te Extraño - Xtreme</option>
+                            <option value="musica/videoplayback.mp4">Canción Extra</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="literary-content">
+                    <h3><i class="fa-solid fa-feather-pointed me-2"></i> Poemas y Cuentos</h3>
+                    <div class="tabs">
+                        <button class="tab-btn active" data-tab="poemas">Poemas</button>
+                        <button class="tab-btn" data-tab="cuentos">Cuentos</button>
+                    </div>
+                    <div id="poemas" class="tab-pane active">
+                        <p>Las estrellas brillan, pero no tanto como tú...</p>
+                    </div>
+                    <div id="cuentos" class="tab-pane">
+                        <p>Yendo una tardecita de paseo por las calles de la ciudad, vi en el suelo un objeto rojo; me bajé: era un sangriento y vivo corazón que recogí cuidadosamente. «Debe de habérsele perdido a alguna mujer», pensé al observar la blancura y delicadeza de la tierna víscera, que, al contacto de mis dedos, palpitaba como si estuviese dentro del pecho de su dueño. Lo envolví con esmero dentro de un blanco paño, lo abrigué, lo escondí bajo mi ropa, y me dediqué a averiguar quién era la mujer que había perdido el corazón en la calle. Para indagar mejor, adquirí unos maravillosos anteojos que permitirían ver, al través del corpiño, de la ropa interior, de la carne y de las costillas -como por esos relicarios que son el busto de una santa y tienen en el pecho una ventanita de cristal-, el lugar que ocupa el corazón.
+
+Apenas me hube calado mis anteojos mágicos, miré ansiosamente a la primera mujer que pasaba, y ¡oh asombro!, la mujer no tenía corazón. Ella debía de ser, sin duda, la propietaria de mi hallazgo. Lo raro fue que, al decirle yo cómo había encontrado su corazón y lo conservaba a sus órdenes de si gustaba recogerlo, la mujer, indignada, juró y perjuró que no había perdido cosa alguna; que su corazón estaba donde solía y que lo sentía perfectamente pulsar, recibir y expeler la sangre. En vista de la terquedad de la mujer, la dejé y me volví hacia otra, joven, linda, seductora, alegre. ¡Dios santo! En su blanco pecho vi la misma oquedad, el mismo agujero rosado, sin nada allá dentro, nada, nada. ¡Tampoco ésta tenía corazón! Y cuando le ofrecí respetuosamente el que yo llevaba guardadito, menos aún lo quiso admitir, alegando que era ofenderla de un modo grave suponer que, o le faltaba el corazón, o era tan descuidada que había podido perderlo así en la vía pública sin que lo advirtiese.
+
+Y pasaron centenares de mujeres, viejas y mozas, lindas y feas, morenas y pelirrubias, melancólicas y vivarachas; y a todas les eché los anteojos, y en todas noté que del corazón sólo tenían el sitio, pero que el órgano, o no había existido nunca, o se había perdido tiempo atrás. Y todas, todas sin excepción alguna, al querer yo devolverles el corazón de que carecían, negábanse a aceptarlo, ya porque creían tenerlo, ya porque sin él se encontraban divinamente, ya porque se juzgaban injuriadas por la oferta, ya porque no se atrevían a arrostrar el peligro de poseer un corazón. Iba desesperando de restituir a un pecho de mujer el pobre corazón abandonado, cuando, por casualidad, con ayuda de mis prodigiosos lentes, acerté a ver que pasaba por la calle una niña pálida, y en su pecho, ¡por fin!, distinguí un corazón, un verdadero corazón de carne, que saltaba, latía y sentía. No sé por qué -pues reconozco que era un absurdo brindar corazón a quien lo tenía tan vivo y tan despierto- se me ocurrió hacer la prueba de presentarle el que habían desechado todas, y he aquí que la niña, en vez de rechazarme como las demás, abrió el seno y recibió el corazón que yo, en mi fatiga, iba a dejar otra vez caído sobre los guijarros.
+
+Enriquecida con dos corazones, la niña pálida se puso mucho más pálida aún: las emociones, por insignificantes que fuesen, la estremecían hasta la médula; los afectos vibraban en ella con cruel intensidad; la amistad, la compasión, la tristeza, la alegría, el amor, los celos, todo era en ella profundo y terrible; y la muy necia, en vez de resolverse a suprimir uno de sus dos corazones, o los dos a un tiempo, diríase que se complacía en vivir doble vida espiritual, queriendo, gozando y sufriendo por duplicado, sumando impresiones de esas que bastan para extinguir la vida. La criatura era como vela encendida por los dos cabos, que se consume en breves instantes. Y, en efecto, se consumió. Tendida en su lecho de muerte, lívida y tan demacrada y delgada que parecía un pajarillo, vinieron los médicos y aseguraron que lo que la arrebataba de este mundo era la rotura de un aneurisma. Ninguno (¡son tan torpes!) supo adivinar la verdad: ninguno comprendió que la niña se había muerto por cometer la imprudencia de dar asilo en su pecho a un corazón perdido en la calle.</p>
+                    </div>
+                </div>
+
+                <!-- Lyrics Overlay (NEW) -->
+                <div id="lyrics-overlay" class="lyrics-overlay">
+                    <div id="lyrics-container" class="lyrics-container">
+                        <p id="lyrics-text">Letra de la canción aparecerá aquí...</p>
+                    </div>
+                    <button id="close-lyrics" class="btn-close-lyrics">&times;</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Confesión Modal -->
+        <div id="modal-confesion" class="custom-modal">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-comment me-2"></i> Mi Confesión</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="confession-card">
+                    <p><em>A pesar de varias discuciones, quiero seguir amandote, quererte, seguir a tu lado, poder verte, disfruto amarte tenerte a mi lado y poder tenerte</em></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Juego Modal -->
+        <div id="modal-juego" class="custom-modal game-modal">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-cat me-2"></i> Cat Quest</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body game-container">
+                <div id="game-hud" class="game-hud">
+                    <span id="score-display"><i class="fa-solid fa-star me-1"></i> 0</span>
+                    <span id="diamonds-display"><i class="fa-solid fa-gem me-1"></i> 0/3</span>
+                    <span id="lives-display"><i class="fa-solid fa-heart me-1"></i> 3</span>
+                </div>
+                <canvas id="game-canvas"></canvas>
+                <div id="game-message" class="game-message"></div>
+                <div id="game-controls" class="game-controls">
+                    <div class="d-flex gap-3">
+                        <button id="ctrl-left" class="btn-ctrl"><i class="fa-solid fa-arrow-left"></i></button>
+                        <button id="ctrl-right" class="btn-ctrl"><i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                    <button id="ctrl-jump" class="btn-ctrl btn-jump"><i class="fa-solid fa-arrow-up"></i></button>
+                </div>
+                <div id="game-start-screen" class="game-overlay-screen active">
+                    <h3>¡Bienvenida a Cat Adventure!</h3>
+                    <p>Encuentra los 3 diamantes ocultos y llega al castillo final.<br>Usa las flechas o el teclado (A, D, Espacio).</p>
+                    <button id="start-game-btn" class="btn btn-lg btn-neon">Empezar Aventura</button>
+                </div>
+                <div id="game-over-screen" class="game-overlay-screen">
+                    <h3>¡Fin del Juego!</h3>
+                    <p>Puntuación Final: <span id="final-score">0</span></p>
+                    <button id="restart-game-btn" class="btn btn-lg btn-neon">Reintentar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
